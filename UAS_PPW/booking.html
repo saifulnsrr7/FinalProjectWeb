@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking — Gunung Rental</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css">
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+  /* ============ ROOT VARIABLES & BASE ============ */
+  :root{
+  /* --- Palet warna: hutan pinus & tanah pegunungan --- */
+  --forest-dark:   #1F3A2B;
+  --forest:        #2D5738;
+  --forest-light:  #4C7A56;
+  --moss:          #8AA07C;
+  --forest-dark: #1b3322;
+  --forest-medium: #2c4c38;
+  --blaze-orange: #e65f2b;
+  --blaze-hover: #c94a1d;
+  --canvas-soft: #f4f7f5;
+  --stone-light: #6c757d;
+  --stone-dark: #212529;
+  --canvas:        #F3EFE4;
+  --canvas-soft:   #EAE4D4;
+  --bark:          #6B4F3B;
+  --bark-light:    #9A7A5C;
+  --blaze:         #C56A3B;   /* warna oranye "trail blaze" - aksen CTA */
+  --blaze-dark:    #A85226;
+  --charcoal:      #2B2A28;
+  --stone:         #8A8577;
+  --stone-light:   #CFC9B8;
+  --white:         #FFFFFF;
+  
+
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow-soft: 0 10px 30px rgba(31, 58, 43, 0.12);
+  --shadow-hover: 0 16px 40px rgba(31, 58, 43, 0.2);
+  --transition: all 0.3s ease;
+
+  }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--canvas-soft);
+    color: var(--stone-dark);
+    overflow-x: hidden;
+    padding-top: 76px;
+  }
+
+  /* ============ NAVBAR ============ */
+  .navbar-gunung {
+    background-color: #ffffff !important; 
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    padding: 15px 0;
+    z-index: 1050;
+  }
+  .navbar-gunung .navbar-brand {
+    font-weight: 700;
+    color: var(--forest-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .navbar-gunung .navbar-brand i {
+    color: var(--blaze-orange);
+  }
+  .navbar-gunung .navbar-nav .nav-link { 
+    position: relative;
+    color: var(--stone-dark) !important; 
+    font-weight: 600; 
+    padding: 8px 16px !important; 
+    transition: color 0.2s;
+  }
+  .navbar-gunung .nav-link:hover,
+  .navbar-gunung .nav-item.active .nav-link {
+    color: var(--blaze-orange);
+  }
+  .btn-blaze {
+    background-color: var(--blaze-orange);
+    color: #fff !important;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-blaze:hover {
+    background-color: var(--blaze-hover);
+    transform: translateY(-1px);
+  }
+
+  /* ============ GARIS BAWAH KATA ============ */
+  .navbar-gunung .navbar-nav .nav-item {
+    position: relative;
+  }
+  .navbar-gunung .navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    height: 3px;               
+    bottom: 0;                  
+    left: 16px;                 
+    right: 16px;                
+    background-color: var(--blaze-orange, #ff5900); 
+    transform: scaleX(0);       
+    transition: transform 0.3s ease;
+    transform-origin: center;   
+  }
+  .navbar-gunung .navbar-nav .nav-link:hover::after {
+    transform: scaleX(1);       
+  }
+  .navbar-gunung .navbar-nav .nav-link.active::after {
+    transform: scaleX(1) !important; 
+  }
+  .navbar-gunung .navbar-link, 
+  .navbar-gunung .nav-link {
+    font-weight: 600 !important;
+    display: inline-block;
+  }
+  .navbar-gunung .navbar-nav .nav-link.active {
+    color: var(--blaze-orange, #ff5900) !important; 
+    font-weight: 600 !important; 
+    letter-spacing: 0px !important; 
+  }
+  .navbar-gunung .navbar-nav .nav-link:hover {
+    color: var(--blaze-orange, #ff5900) !important;
+    font-weight: 600 !important; 
+    letter-spacing: 0px !important; 
+  }
+
+  /* ============ PAGE HEADER ============ */
+  .page-header {
+    background: linear-gradient(rgba(27, 51, 34, 0.85), rgba(27, 51, 34, 0.95)), 
+                url('https://images.unsplash.com/photo-1445307806294-bff7f67ff225?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    color: var(--white);
+    padding: 5rem 0;
+    text-align: center;
+  }
+  .breadcrumb-trail {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .breadcrumb-trail a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+  }
+  .breadcrumb-trail a:hover { color: var(--blaze-orange); }
+  .page-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+  }
+
+  /* ============ FORM & CARDS ============ */
+  .section { padding: 4rem 0; }
+  .booking-card, .summary-box {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .booking-card h4 {
+    font-weight: 700;
+    color: var(--forest-dark);
+    position: relative;
+    padding-bottom: 10px;
+  }
+  .booking-card h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; width: 50px; height: 3px;
+    background-color: var(--blaze-orange);
+  }
+  .form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--forest-medium);
+    margin-bottom: 0.4rem;
+  }
+  .form-control, .form-select {
+    padding: 0.65rem 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+  .form-control:focus, .form-select:focus {
+    border-color: var(--forest-medium);
+    box-shadow: 0 0 0 3px rgba(44, 76, 56, 0.15);
+  }
+
+  .booking-card{
+    background: var(--white); border-radius: var(--radius);
+    padding: 2.5rem; box-shadow: var(--shadow-soft);
+  }
+  .form-label{ font-weight:600; font-size:0.88rem; color: var(--forest-dark); }
+  [data-theme="dark"] .form-label{ color: var(--moss); }
+  .form-control, .form-select, textarea.form-control{
+    border-radius: var(--radius-sm); border:1px solid var(--stone-light);
+    padding:0.65rem 0.9rem; background: var(--canvas);
+    color: var(--charcoal);
+  }
+  .form-control:focus, .form-select:focus{
+    border-color: var(--forest); box-shadow: 0 0 0 0.2rem rgba(45,87,56,0.15); background: var(--canvas);
+  }
+  .payment-options{ display:flex; flex-wrap:wrap; gap:0.8rem; }
+  .payment-option{
+    border:1px solid var(--stone-light); border-radius: var(--radius-sm); padding:0.8rem 1.2rem;
+    display:flex; align-items:center; gap:0.6rem; cursor:pointer; flex:1; min-width:140px;
+    transition: var(--transition);
+  }
+  .payment-option input{ accent-color: var(--forest); }
+  .payment-option.active{ border-color: var(--forest); background: rgba(45,87,56,0.06); }
+  .summary-box{
+    background: var(--forest-dark); color: var(--white); border-radius: var(--radius);
+    padding: 2rem; position: sticky; top: 100px;
+  }
+  .summary-box h5{ color:var(--white); }
+  .summary-row{ display:flex; justify-content:space-between; padding:0.6rem 0; border-bottom:1px dashed rgba(255,255,255,0.15); font-size:0.92rem; }
+  .summary-total{ display:flex; justify-content:space-between; padding-top:1rem; font-family: var(--font-mono); font-size:1.3rem; color: var(--blaze); font-weight:700; }
+
+  /* Payment Options Custom Radio */
+  .payment-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 0.5rem;
+  }
+  .payment-option {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .payment-option input { display: none; }
+  .payment-option:hover {
+    background-color: rgba(44, 76, 56, 0.03);
+    border-color: var(--stone-light);
+  }
+  .payment-option.active {
+    border-color: var(--forest-medium);
+    background-color: rgba(44, 76, 56, 0.08);
+    color: var(--forest-dark);
+    font-weight: 600;
+  }
+
+  /* ============ SUMMARY BOX ============ */
+  .summary-box {
+    border-top: 4px solid var(--forest-medium);
+    position: sticky;
+    top: 100px;
+  }
+  .summary-box h5 {
+    font-weight: 700;
+    color: var(--forest-dark);
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed #dee2e6;
+    font-size: 0.95rem;
+  }
+  .summary-row span:first-child { color: var(--stone-light); }
+  .summary-row span:last-child { font-weight: 600; color: var(--stone-dark); }
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    margin-top: 0.5rem;
+  }
+  .summary-total span:first-child { font-weight: 700; font-size: 1.1rem; }
+  .summary-total span:last-child {
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--blaze-orange);
+  }
+
+  /* ============ FOOTER ============ */
+  .footer-gunung {
+    background-color: var(--forest-dark);
+    color: var(--white);
+    padding: 4rem 0 2rem;
+    font-size: 0.9rem;
+  }
+  .footer-brand {
+    font-weight: 700;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-brand i { color: var(--blaze-orange); }
+  .footer-gunung h6 {
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+  .footer-links list-unstyled li { margin-bottom: 0.5rem; }
+  .footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--blaze-orange); }
+  .footer-social a {
+    color: var(--white);
+    background-color: rgba(255, 255, 255, 0.1);
+    width: 36px; height: 36px;
+    display: inline-flex;
+    justify-content: center; align-items: center;
+    border-radius: 50%; margin-right: 8px;
+    transition: all 0.2s;
+  }
+  .footer-social a:hover {
+    background-color: var(--blaze-orange);
+    transform: translateY(-3px);
+  }
+  .footer-bottom {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Back To Top Button */
+  #backToTop {
+    position: fixed;
+    bottom: 25px; right: 25px;
+    width: 45px; height: 45px;
+    background-color: var(--blaze-orange);
+    color: white; border: none;
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: var(--shadow-md);
+    cursor: pointer; opacity: 0; visibility: hidden;
+    transition: all 0.3s; z-index: 99;
+  }
+  #backToTop.show { opacity: 1; visibility: visible; }
+  #backToTop:hover { background-color: var(--blaze-hover); }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top navbar-gunung" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-triangle-fill"></i> JejakAlam.ID</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <i class="bi bi-list fs-1" style="color:var(--forest-dark);"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang Kami</a></li>
+        <li class="nav-item"><a class="nav-link" href="paket.html">Paket</a></li>
+        <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog</a></li>
+        <li class="nav-item"><a class="nav-link active" href="booking.html">Booking</a></li>
+        <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a href="booking.html" class="btn-blaze"><i class="bi bi-calendar-check"></i> Booking</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="page-header bg-booking">
+  <div class="container">
+    <div class="breadcrumb-trail mb-2"><a href="index.html">Home</a> / Booking</div>
+    <h1>Formulir Booking</h1>
+    <p style="color:var(--canvas-soft); max-width:560px; margin:0.8rem auto 0;">Isi data di bawah ini untuk menyewa perlengkapan pendakianmu.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-lg-8">
+        <div class="booking-card">
+          <h4 class="mb-4">Data Penyewaan</h4>
+          
+          <form id="bookingForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nama Lengkap</label>
+                <input type="text" class="form-control" id="namaPenyewa" placeholder="cth. Aisyah" required>
+                <div class="invalid-feedback">Nama wajib diisi.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="emailPenyewa" placeholder="nama@email.com" required>
+                <div class="invalid-feedback">Masukkan email yang valid.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Nomor Telepon</label>
+                <input type="tel" class="form-control" id="teleponPenyewa" placeholder="08xxxxxxxxxx" required>
+                <div class="invalid-feedback">Nomor telepon wajib diisi.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Alamat</label>
+                <input type="text" class="form-control" id="alamatPenyewa" placeholder="Alamat lengkap" required>
+                <div class="invalid-feedback">Alamat wajib diisi.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Tanggal Mulai Sewa</label>
+                <input type="date" class="form-control" id="tanggalMulai" required>
+                <div class="invalid-feedback">Pilih tanggal mulai sewa.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Tanggal Pengembalian</label>
+                <input type="date" class="form-control" id="tanggalKembali" required>
+                <div class="invalid-feedback">Tanggal pengembalian harus setelah tanggal mulai.</div>
+              </div>
+
+              <!-- 🟢 FIX: Menambahkan id="pilihProduk" -->
+              <div class="col-md-8">
+                <label class="form-label">Pilih Produk</label>
+                <select class="form-select" id="pilihProduk" required>
+                  <option value="">-- Pilih perlengkapan --</option>
+                </select>
+                <div class="invalid-feedback">Pilih produk yang ingin disewa.</div>
+              </div>
+              
+              <!-- 🟢 FIX: Mengganti min="1" dan value="1" -->
+              <div class="col-md-4">
+                <label class="form-label">Jumlah Barang</label>
+                <input type="number" class="form-control" id="jumlahBarang" min="1" value="1" required>
+                <div class="invalid-feedback">Jumlah minimal 1.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Metode Pembayaran</label>
+                <div class="payment-options">
+                  <label class="payment-option active">
+                    <input type="radio" name="metodeBayar" value="Transfer Bank" checked>
+                    <i class="bi bi-bank"></i> Transfer Bank
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="metodeBayar" value="E-Wallet">
+                    <i class="bi bi-wallet2"></i> E-Wallet
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="metodeBayar" value="Bayar di Tempat">
+                    <i class="bi bi-cash"></i> Bayar di Tempat
+                  </label>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Catatan Tambahan</label>
+                <textarea class="form-control" id="catatanTambahan" rows="3" placeholder="cth. Titik pengambilan, permintaan khusus, dsb (opsional)"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-blaze w-100 mt-4"><i class="bi bi-send-check"></i> Kirim Booking</button>
+          </form>
+
+        </div>
+      </div>
+
+      <div class="col-lg-4" data-aos="fade-left">
+        <div class="summary-box">
+          <h5 class="mb-3"><i class="bi bi-receipt"></i> Ringkasan Biaya</h5>
+          <div class="summary-row"><span>Produk</span><span id="sumProduk">-</span></div>
+          <div class="summary-row"><span>Harga / hari</span><span id="sumHarga">Rp0</span></div>
+          <div class="summary-row"><span>Lama Sewa</span><span id="sumDurasi">0 hari</span></div>
+          <div class="summary-row"><span>Jumlah Barang</span><span id="sumJumlah">0</span></div>
+          <div class="summary-total"><span>Total</span><span id="sumTotal">Rp0</span></div>
+          <p class="mt-3" style="font-size:0.8rem;color:var(--stone-light);"><i class="bi bi-info-circle"></i> Total dihitung otomatis berdasarkan lama sewa dan jumlah barang.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer-gunung">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3"><i class="bi bi-triangle-fill"></i> JejakAlam.ID</div>
+        <p style="color:var(--stone-light);">Penyewaan perlengkapan mendaki gunung terpercaya sejak 2026. Alat lengkap, terawat, siap menemani setiap jalur pendakianmu.</p>
+        <div class="footer-social mt-3">
+          <a href="https://www.instagram.com/"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.facebook.com/"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.tiktok.com/"><i class="bi bi-tiktok"></i></a>
+          <a href="https://web.whatsapp.com/"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6>Navigasi</h6>
+        <ul class="footer-links list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+          <li><a href="paket.html">Paket</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6>Lainnya</h6>
+        <ul class="footer-links list-unstyled">
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Hubungi Kami</h6>
+        <ul class="footer-links list-unstyled">
+           <li><i class="bi bi-geo-alt-fill me-2"></i>Jl. Kaliurang KM 8, Sleman, Yogyakarta</li>
+          <li><i class="bi bi-whatsapp me-2"></i>+62 857-9993-7847</li>
+          <li><i class="bi bi-envelope-fill me-2"></i>jejakalamid@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 JejakAlamID. Seluruh hak cipta dilindungi.</div>
+  </div>
+</footer>
+
+<button id="backToTop"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/booking.js"></script>
+
+<script>
+  // Aktifkan kembali AOS jika form sudah aman
+  AOS.init({
+    duration: 800,
+    once: true
+  });
+</script>
+</body>
+</html>

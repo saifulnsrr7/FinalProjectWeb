@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gunung Rental — Sewa Perlengkapan Mendaki Gunung</title>
+<meta name="description" content="Sewa perlengkapan mendaki gunung berkualitas: carrier, tenda, sleeping bag, dan lainnya. Booking online mudah dan cepat.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css">
+
+<style>
+    
+ :root {
+  --forest-dark: #1b3322;
+  --forest-medium: #2d5a3b;
+  --blaze-orange: #e65f2b;
+  --blaze-hover: #cc4e1f;
+  --stone-light: #f4f6f4;
+  --stone-dark: #1e221f;
+  --text-muted: #6c757d;
+   --white:         #FFFFFF;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--stone-dark);
+  overflow-x: hidden;
+}
+
+/* ============ NAVBAR ============ */
+  .navbar-gunung {
+    background-color: #ffffff !important; 
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    padding: 15px 0;
+    z-index: 1050;
+  }
+  .navbar-gunung .navbar-brand { font-weight: 800; color: var(--forest-dark); }
+  .navbar-gunung .navbar-brand i { color: var(--blaze-orange); }
+  
+  /* Selektor diperkuat menggunakan .navbar-nav agar tidak kalah dengan Bootstrap */
+  .navbar-gunung .navbar-nav .nav-link { 
+    position: relative;
+    color: var(--stone-dark) !important; 
+    font-weight: 600; 
+    padding: 8px 16px !important; 
+    transition: color 0.2s;
+  }
+  
+  .navbar-gunung .navbar-nav .nav-link:hover { 
+    color: var(--blaze-orange) !important; 
+  }
+
+  /* ============ EFFECT GARIS BAWAH NAVBAR ============ */
+  
+  /* 1. Keadaan Normal (Sebelum di-hover) */
+  .navbar-gunung .navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;                   /* Awalnya sembunyi (lebar 0) */
+    height: 3px;                /* Ketebalan garis */
+    bottom: -2px;               /* Jarak garis di bawah tulisan */
+    left: 16px; 
+    background-color: #ff5900;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+  }
+
+  /* 2. Saat Mouse Menyentuh Menu (Hover Effect) */
+  .navbar-gunung .navbar-nav .nav-link:hover::after {
+    width: calc(100% - 32px);   /* Garis memanjang rapi */
+  }
+
+  /* 3. SAAT HALAMAN AKTIF / SEDANG DIBUKA (Garis Muncul Terus!) */
+  .navbar-gunung .navbar-nav .nav-link.active::after {
+    width: calc(100% - 32px) !important; /* Memaksa garis tampil 100% tanpa nunggu di-hover */
+    background-color: #ff5900 !important; /* Memastikan warnanya sama */
+  }
+  
+  /* Warna tulisan menu yang sedang aktif */
+  .navbar-gunung .navbar-nav .nav-link.active {
+    color: #ff5900 !important;  /* Tulisan ikut berubah warna sesuai garis */
+  }
+
+/* ============ BUTTONS ============ */
+.btn-blaze {
+  background-color: var(--blaze-orange);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.btn-blaze:hover {
+  background-color: var(--blaze-hover);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.btn-forest {
+  background-color: var(--forest-medium);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.btn-forest:hover {
+  background-color: var(--forest-dark);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.btn-outline-forest {
+  border: 2px solid var(--forest-medium);
+  color: var(--forest-medium);
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.btn-outline-forest:hover {
+  background-color: var(--forest-medium);
+  color: #fff !important;
+}
+.btn-outline-white {
+  border: 2px solid #fff;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.btn-outline-white:hover {
+  background-color: #fff;
+  color: var(--forest-dark) !important;
+  transform: translateY(-2px);
+}
+
+/* ============ HERO SECTION ============ */
+.hero-section {
+  min-width: 92vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: linear-gradient(180deg, rgba(15,26,19,0.55) 0%, rgba(15,26,19,0.75) 100%),
+    url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  padding: 250px 0 100px 0;
+  color: var(--white);
+}
+.hero-eyebrow {
+  color: var(--blaze-orange);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.hero-title span {
+  color: var(--blaze-orange);
+}
+.hero-desc {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 50px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 30px;
+}
+.stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+}
+.stat-label {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ============ SECTIONS ============ */
+.section {
+  padding: 90px 0;
+}
+.section-soft {
+  background-color: var(--stone-light);
+}
+.section-forest {
+  background-color: var(--forest-dark);
+}
+.section-eyebrow {
+  display: flex;
+  justify-content: center;
+  color: var(--blaze-orange);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+.section-title {
+  text-align: center;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+.section-sub {
+  text-align: center;
+  color: var(--text-muted);
+  max-width: 650px;
+  margin: 0 auto 50px auto;
+}
+
+/* ============ FEATURE CARDS ============ */
+.feature-card {
+  background:var(--white);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  height: 100%;
+  transition: transform 0.3s;
+}
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(128, 157, 12, 0.2);
+  background-color: burlywood;
+}
+.feature-icon {
+  font-size: 2.5rem;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  color: var(--blaze-orange);
+  background: bisque;
+  display:flex; 
+  align-items:center; 
+  justify-content:center;
+  margin-bottom: 15px;
+  transition: transform 0.3s;
+
+}
+.feature-card h5 {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.feature-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ============ PRODUCT CARDS ============ */
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+}
+.product-img-wrap {
+  position: relative;
+  padding-top: 75%;
+  background-color: #f8f9fa;
+}
+.product-img-wrap img {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover;
+}
+.product-cat-badge {
+  position: absolute;
+  top: 15px; left: 15px;
+  background-color: var(--forest-medium);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.product-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.product-body h5 {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.product-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  flex-grow: 1;
+}
+.product-rating {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.product-rating i { color: #ffc107; }
+.product-rating span { color: var(--text-muted); font-weight: 400; }
+.product-price-row {
+  border-top: 1px dashed #dee2e6;
+  padding-top: 12px;
+  margin-bottom: 15px;
+}
+.product-price {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--blaze-orange);
+}
+.product-price small { color: var(--text-muted); font-weight: 400; font-size: 0.8rem; }
+.product-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.product-actions .btn {
+  padding: 8px;
+  font-size: 0.9rem;
+}
+
+/* ============ FOOTER ============ */
+.footer-gunung {
+  background-color: var(--forest-dark);
+  color: #fff;
+  padding: 70px 0 20px 0;
+}
+.footer-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.footer-brand i { color: var(--blaze-orange); }
+.footer-gunung h6 {
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 10px;
+}
+.footer-gunung h6::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; width: 30px; height: 2px;
+  background-color: var(--blaze-orange);
+}
+.footer-links li {
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+.footer-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--blaze-orange); }
+.footer-social a {
+  color: #fff;
+  width: 36px; height: 36px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  margin-right: 10px;
+  transition: all 0.2s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.footer-social a:hover {
+  background-color: var(--blaze-orange);
+  border-color: var(--blaze-orange);
+  transform: translateY(-3px);
+}
+.footer-bottom {
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+}
+
+/* ============ BACK TO TOP ============ */
+#backToTop {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  width: 45px; height: 45px;
+  background-color: var(--blaze-orange);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  opacity: 0; visibility: hidden;
+  transition: all 0.3s;
+  z-index: 999;
+}
+
+  #backToTop.show {
+    opacity: 1; visibility: visible;
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top navbar-gunung" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-triangle-fill"></i> JejakAlam.ID</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <i class="bi bi-list fs-1" style="color:var(--forest-dark);"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang Kami</a></li>
+        <li class="nav-item"><a class="nav-link" href="paket.html">Paket</a></li>
+        <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog</a></li>
+        <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+        <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a href="booking.html" class="btn-blaze"><i class="bi bi-calendar-check"></i> Booking</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="hero-eyebrow">Sewa Alat Pendakian Terpercaya</div>
+        <h1 class="hero-title">Sewa Perlengkapan <span>Mendaki Gunung</span> Berkualitas</h1>
+        <p class="hero-desc">Booking carrier, tenda, sleeping bag, hingga jaket gunung secara online. Alat lengkap, terawat, dan siap dikirim ke titik keberangkatanmu — tanpa ribet.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="katalog.html" class="btn-blaze"><i class="bi bi-backpack2"></i> Lihat Katalog</a>
+          <a href="booking.html" class="btn-outline-forest" style="color:#fff;border-color:#fff;">
+            <i class="bi bi-calendar2-check"></i> Booking Sekarang
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">120+</div>
+            <div class="stat-label">Penyewa Puas</div>
+          </div>
+          <div>
+            <div class="stat-num">35+</div>
+            <div class="stat-label">Unit Alat</div>
+          </div>
+          <div>
+            <div class="stat-num">4.8/5</div>
+            <div class="stat-label">Rating Layanan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-4 shadow" alt="Basecamp Gunung Rental">
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="section-eyebrow" style="justify-content:flex-start;">Sejak 2026</div>
+        <h2 class="mb-3">Basecamp Perlengkapan untuk Setiap Pendaki</h2>
+        <p class="text-secondary">Jejak Alam.Id berawal dari sekelompok pendaki di Yogyakarta yang lelah membeli alat mahal untuk sesekali naik gunung. Kini kami melayani ratusan penyewa setiap bulan dengan alat yang selalu dicek dan dirawat sebelum dan sesudah perjalanan.</p>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Alat dicuci &amp; diperiksa setiap kembali</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Booking online 24 jam, ambil di toko atau diantar</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Tim siap membantu rekomendasi alat sesuai jalur</li>
+        </ul>
+        <a href="tentang.html" class="btn-forest mt-2">Selengkapnya Tentang Kami</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-eyebrow">Kenapa Jejak Alam.Id</div>
+    <h2 class="section-title">Keunggulan Layanan Kami</h2>
+    <p class="section-sub">Kami memastikan setiap pendakianmu ditemani perlengkapan yang aman dan siap pakai.</p>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+          <h5>Alat Terjamin</h5>
+          <p>Setiap alat diperiksa kualitasnya sebelum disewakan kembali.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-cash-coin"></i></div>
+          <h5>Harga Terjangkau</h5>
+          <p>Tarif sewa harian yang bersahabat untuk semua kalangan pendaki.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-clock-history"></i></div>
+          <h5>Proses Cepat</h5>
+          <p>Booking online dalam hitungan menit, konfirmasi langsung.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-headset"></i></div>
+          <h5>Dukungan Tim</h5>
+          <p>Konsultasi gratis pemilihan alat sesuai gunung tujuanmu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-eyebrow">Paling Diminati</div>
+    <h2 class="section-title">Produk Unggulan</h2>
+    <p class="section-sub">Perlengkapan favorit para pendaki, tersedia dan siap disewa hari ini.</p>
+    <div class="row g-4" id="featuredProducts"></div>
+    <div class="text-center mt-5" data-aos="fade-up">
+      <a href="katalog.html" class="btn-outline-forest">Lihat Semua Produk <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer-gunung">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3"><i class="bi bi-triangle-fill"></i> JejakAlam.ID</div>
+        <p style="color:var(--stone-light);">Penyewaan perlengkapan mendaki gunung terpercaya sejak 2026. Alat lengkap, terawat, siap menemani setiap jalur pendakianmu.</p>
+        <div class="footer-social mt-3">
+          <a href="https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2F%3Fhl%3Den&is_from_rle"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.facebook.com/"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.tiktok.com/id-ID/"><i class="bi bi-tiktok"></i></a>
+          <a href=""><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6>Navigasi</h6>
+        <ul class="footer-links list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+          <li><a href="paket.html">Paket</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6>Lainnya</h6>
+        <ul class="footer-links list-unstyled">
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Hubungi Kami</h6>
+        <ul class="footer-links list-unstyled">
+          <li><i class="bi bi-geo-alt-fill me-2"></i>Jl. Kaliurang KM 8, Sleman, Yogyakarta</li>
+          <li><i class="bi bi-whatsapp me-2"></i>+62 857-9993-7847</li>
+          <li><i class="bi bi-envelope-fill me-2"></i>jejakalamid@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 JejakAlamID. Seluruh hak cipta dilindungi.
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+
+
+
+<script>
+ 
+
+  // Tampilkan 4 produk dengan rating tertinggi sebagai produk unggulan
+  const featuredWrap = document.getElementById('featuredProducts');
+  const featured = [...PRODUCTS].sort((a,b) => b.rating - a.rating).slice(0,4);
+  featured.forEach((p, i) => {
+    featuredWrap.innerHTML += `
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="${i*100}">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="${p.img}" alt="${p.name}">
+            <span class="product-cat-badge">${p.categoryLabel}</span>
+          </div>
+          <div class="product-body">
+            <h5>${p.name}</h5>
+            <p class="product-desc">${p.desc}</p>
+            <div class="product-rating"><i class="bi bi-star-fill"></i> ${p.rating} <span>/5.0</span></div>
+            <div class="product-price-row">
+              <div class="product-price">${formatRupiah(p.price)} <small>/hari</small></div>
+            </div>
+            <div class="product-actions">
+              <a href="katalog.html" class="btn btn-outline-forest">Detail</a>
+              <a href="booking.html?produk=${p.id}" class="btn btn-blaze">Sewa</a>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  });
+</script>
+</body>
+</html>
